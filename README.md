@@ -20,7 +20,7 @@ Open `index.html` in a modern browser or run `python3 -m http.server 8000` from 
 
 ## Development and hackathon review
 
-This is an AI-assisted prototype, not a completed individual entry. Daksh selected the timetable optimizer and requested the personal-commitment blocking feature; ChatGPT implemented the code and baseline tests. Before submitting, Daksh should personally investigate the design, validate the behavior, develop or revise the project meaningfully, and be able to explain its algorithm and the role of AI. Suggested next extension: allow CSV import of user-entered course sections, with validation of malformed rows and consistent class/lab groups. No claims about personal coding contribution or real course enrollment should be made until verified.
+This is a prototype, not a completed individual entry. Daksh selected the timetable optimizer and requested the personal-commitment blocking feature; ChatGPT implemented the code and baseline tests. Before submitting, Daksh should personally investigate the design, validate the behavior, develop or revise the project meaningfully, and be able to explain its algorithm. Suggested next extension: allow CSV import of user-entered course sections, with validation of malformed rows and consistent class/lab groups. No claims about personal coding contribution or real course enrollment should be made until verified.
 
 All 11 automated solver tests passed, including multiple commitments, overlap/adjacency, invalid intervals, open-only fallback and clearing all blocks. These tests do not replace the participant's own testing.
 
