@@ -16,8 +16,9 @@
     return {penalty,waitlisted,days,gaps,early};
   }
   function solve(courses,preferences={},limit=5){
-    const prefs={earliest:8*60,latest:18*60,preferredStart:10*60,riskWeight:14,dayWeight:3,gapWeight:1,earlyWeight:2,onlyOpen:false,blockedDays:[],...preferences};
-    const choices=courses.map(c=>({course:c,options:c.sections.filter(s=>s.status!=='closed'&&(!prefs.onlyOpen||s.status==='open')&&blocks(s).every(b=>b.start>=prefs.earliest&&b.end<=prefs.latest&&!prefs.blockedDays.includes(b.day)))})).sort((a,b)=>a.options.length-b.options.length||a.course.id.localeCompare(b.course.id));
+    const prefs={earliest:8*60,latest:18*60,preferredStart:10*60,riskWeight:14,dayWeight:3,gapWeight:1,earlyWeight:2,onlyOpen:false,blockedDays:[],blockedIntervals:[],...preferences};
+    if(!Array.isArray(prefs.blockedIntervals)||prefs.blockedIntervals.some(b=>!b||!DAY.includes(b.day)||!Number.isInteger(b.start)||!Number.isInteger(b.end)||b.start<0||b.end>1440||b.start>=b.end)) throw new RangeError('Each personal time block must have a valid weekday and start before end.');
+    const choices=courses.map(c=>({course:c,options:c.sections.filter(s=>s.status!=='closed'&&(!prefs.onlyOpen||s.status==='open')&&blocks(s).every(b=>b.start>=prefs.earliest&&b.end<=prefs.latest&&!prefs.blockedDays.includes(b.day)&&!prefs.blockedIntervals.some(personal=>overlap(b,personal))))})).sort((a,b)=>a.options.length-b.options.length||a.course.id.localeCompare(b.course.id));
     const results=[]; let visited=0, rejected=0, feasible=0;
     function search(i,chosen,occupied){
       if(i===choices.length){ feasible++; results.push({sections:[...chosen],...score(chosen,prefs)}); results.sort((a,b)=>a.penalty-b.penalty||a.waitlisted-b.waitlisted||a.sections.map(x=>x.id).join().localeCompare(b.sections.map(x=>x.id).join())); if(results.length>limit)results.pop(); return; }
