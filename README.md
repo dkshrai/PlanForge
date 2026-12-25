@@ -24,6 +24,4 @@ This is an AI-assisted prototype, not a completed individual entry. Daksh select
 
 All 11 automated solver tests passed, including multiple commitments, overlap/adjacency, invalid intervals, open-only fallback and clearing all blocks. These tests do not replace the participant's own testing.
 
-## AI use
 
-The initial UI, example catalog, solver, personal-time blocking feature and tests were drafted and implemented with ChatGPT assistance at Daksh’s direction. Update this disclosure to describe exactly what was AI-assisted and exactly what you implemented and validated before submitting. Cosmo Hacks allows AI tools but requires participant understanding and explanation. The final work must be your own and must meet the event rules, including a public GitHub repository and a 2–3 minute demo video beginning with your College/University division.
