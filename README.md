@@ -1,4 +1,4 @@
-# PlanForge — AI-assisted prototype
+# PlanForge 
 
 A university timetable optimizer for students balancing required classes, conflicting sections, inconvenient hours and waitlists. The included catalog is **fictional**. Nothing on this site represents real seats, published schedules or enrollment eligibility.
 
