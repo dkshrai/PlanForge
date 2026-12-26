@@ -1,26 +1,30 @@
-# PlanForge 
+# PlanForge
 
-A university timetable optimizer for students balancing required classes, conflicting sections, inconvenient hours and waitlists. The included catalog is **fictional**. Nothing on this site represents real seats, published schedules or enrollment eligibility.
+A browser-based timetable planner for the problem of choosing class sections around waitlists, conflicting labs, work and other personal commitments.
 
-## Run
+## Run it
 
-Open `index.html` in a modern browser or run `python3 -m http.server 8000` from this directory and open `http://localhost:8000`. There are no dependencies or API keys. Select courses and constraints, choose a ranking priority, and click **Find schedules**. Switch to **Waitlist-safe backup** for open sections only. Each alternative can be viewed on a weekly calendar. Add one or more personal time blocks (day, start time, end time) for work, meetings, lunch or other commitments; click **Find schedules** to apply them. Both the recommended and open-only plans enforce these blocks, which appear shaded on the calendar. Remove a block to restore its availability.
+Open `index.html` in a modern browser, or run `python3 -m http.server 8000` and visit http://localhost:8000. No external dependencies or API keys are needed.
 
-## How it works
+1. Select courses from the fictional catalog.
+2. Set preferred hours, days and one or more personal time blocks.
+3. Choose a ranking priority and select **Find schedules**.
+4. Compare the best-ranked plans with **Waitlist-safe backup**, which only uses open sections.
 
-- A section contains one or more meetings (day, start, end). Every meeting must respect the time and day restrictions and must not overlap any personal time block. Blocks use half-open intervals, so an adjacent class may start exactly when a commitment ends. Invalid blocks are rejected.
-- A depth-first constraint search assigns one section per course, tackling courses with fewer viable options first. Any interval clash rejects that partial assignment before further exploration.
-- The score combines waitlisted sections, days on campus, total time between meetings, and early start times. Lower scores are better. Scores are preference weights, **not predicted waitlist probabilities**.
-- An independent search using only open sections creates a fallback schedule. If no full plan exists, the tool reports the infeasibility rather than inventing a schedule.
-- The search is exact for this small demonstration catalog; larger catalogs deserve benchmarking and more pruning or a constraint-programming solver.
+## How the solver works
 
-## Tests
+`solver.js` uses depth-first search to select one section per course. It considers courses with fewer options first, rejects any overlapping meeting or personal block, and keeps the best feasible schedules. The score weighs waitlisted sections, campus days, gaps between classes and early starts. Adjacent meetings are allowed; closed and out-of-bounds sections are not.
 
-`node --test solver.test.js`
+Run the 11 solver tests with:
 
-## Development and hackathon review
+```sh
+node --test solver.test.js
+```
 
-This is a prototype, not a completed individual entry. Daksh selected the timetable optimizer and requested the personal-commitment blocking feature; ChatGPT implemented the code and baseline tests. Before submitting, Daksh should personally investigate the design, validate the behavior, develop or revise the project meaningfully, and be able to explain its algorithm. Suggested next extension: allow CSV import of user-entered course sections, with validation of malformed rows and consistent class/lab groups. No claims about personal coding contribution or real course enrollment should be made until verified.
+The tests check exact search against brute force, clashes and adjacent meetings, invalid weekdays/times, multiple personal commitments and open-only backup plans.
 
-All 11 automated solver tests passed, including multiple commitments, overlap/adjacency, invalid intervals, open-only fallback and clearing all blocks. These tests do not replace the participant's own testing.
+The catalog is fictional, and the ranking is a preference score, not a prediction of waitlist admission. Larger catalogs would need performance testing and stronger pruning. A useful next feature would be CSV import with validation for lecture/lab groups.
 
+## Project status
+
+This is a prototype, not a completed individual hackathon entry. Daksh chose the timetable problem and requested the personal time-block feature; ChatGPT implemented the starter code and baseline tests. Further individual development, testing and explanation are needed before claiming personal implementation or submitting to a hackathon.
