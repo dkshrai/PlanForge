@@ -2,10 +2,19 @@
 (function(root){
   'use strict';
   const DAY = ['Mon','Tue','Wed','Thu','Fri'];
-  const clock = s => { const [h,m]=s.split(':').map(Number); return 60*h+m; };
+  const clock = s => {
+    if(typeof s!=='string'||!/^\d{1,2}:\d{2}$/.test(s)) throw new RangeError('Time must be in HH:MM format.');
+    const [h,m]=s.split(':').map(Number);
+    if(h>24||m>59||(h===24&&m!==0)) throw new RangeError('Time must be between 00:00 and 24:00.');
+    return 60*h+m;
+  };
   const fmt = n => `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;
   const overlap = (a,b) => a.day===b.day && a.start<b.end && b.start<a.end;
-  const blocks = (section) => section.meetings.map(m=>({...m,start:clock(m.start),end:clock(m.end)}));
+  const blocks = (section) => section.meetings.map(m=>{
+    const start=clock(m.start),end=clock(m.end);
+    if(!DAY.includes(m.day)||start>=end) throw new RangeError('Section meeting must have a valid weekday and start before end.');
+    return {...m,start,end};
+  });
   function score(sections, preferences){
     const times=sections.flatMap(blocks), byDay=DAY.map(day=>times.filter(x=>x.day===day).sort((a,b)=>a.start-b.start));
     const days=byDay.filter(a=>a.length).length;
