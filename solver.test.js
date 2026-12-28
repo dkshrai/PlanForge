@@ -34,3 +34,16 @@ test('invalid personal time ranges or weekdays are rejected',()=>{
 test('removing all personal blocks restores baseline results',()=>{
   assert.deepEqual(S.solve(catalog.slice(0,4),{blockedIntervals:[]}),S.solve(catalog.slice(0,4)));
 });
+
+test('malformed or out-of-range clock inputs are rejected',()=>{
+  for(const value of ['09:60','24:01','-1:30','9:5','10:00:00','',null]){
+    assert.throws(()=>S.clock(value),RangeError);
+  }
+  assert.equal(S.clock('09:05'),545); assert.equal(S.clock('24:00'),1440);
+});
+test('invalid catalog meetings cannot be treated as feasible',()=>{
+  for(const meeting of [{day:'Sat',start:'10:00',end:'11:00'},{day:'Mon',start:'12:00',end:'11:00'},{day:'Mon',start:'09:60',end:'11:00'}]){
+    const malformed=[{id:'X',sections:[{id:'X1',status:'open',meetings:[meeting]}]}];
+    assert.throws(()=>S.solve(malformed),RangeError);
+  }
+});
